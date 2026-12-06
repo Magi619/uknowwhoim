@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Frame Tool</title>
 
 <style>
@@ -59,58 +60,279 @@ button.download {
 .mk-source-version a:hover{background:#f1f4f8;color:#253247!important}
 .mk-source-version a.is-active{background:#263244;border-color:#263244;color:#fff!important}
 </style>
+<style id="frame-tool-mobile-layout">
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html{min-width:320px;scroll-behavior:smooth}
+body{
+  display:block;
+  min-height:100vh;
+  margin:0;
+  padding:0;
+  overflow-x:hidden;
+  background:radial-gradient(ellipse at 18% 0%,#1d2c42 0%,#111a28 44%,#0d1420 100%);
+  color:#eef3fa;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.frame-app{
+  width:min(100% - 40px,1440px);
+  margin:0 auto;
+  padding:28px 0 20px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(285px,350px);
+  align-items:start;
+  gap:24px;
+}
+.preview-panel,.controls{
+  min-width:0;
+  border:1px solid rgba(148,163,184,.18);
+  border-radius:20px;
+  background:rgba(19,29,44,.88);
+  box-shadow:0 18px 55px rgba(0,0,0,.2);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.preview-panel{padding:clamp(16px,2vw,26px)}
+.preview-heading{margin:0 0 18px}
+.frame-eyebrow{display:block;margin:0 0 8px;color:#8fa5c2;font-size:9px;font-weight:800;letter-spacing:.17em}
+.preview-heading h1{margin:0 0 8px;color:#f7f9fc;font:800 clamp(25px,3.2vw,36px)/1.15 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-1.1px}
+.preview-heading p{margin:0;color:#9eacbf;font-size:13px;line-height:1.65}
+.canvas-stage{
+  width:100%;
+  min-height:150px;
+  padding:clamp(8px,1.5vw,15px);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid rgba(148,163,184,.2);
+  border-radius:15px;
+  background-color:#192536;
+  background-image:linear-gradient(45deg,rgba(255,255,255,.035) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.035) 75%),linear-gradient(45deg,rgba(255,255,255,.035) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.035) 75%);
+  background-position:0 0,10px 10px;
+  background-size:20px 20px;
+}
+.canvas-stage canvas{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  margin:0;
+  aspect-ratio:16/9;
+  border-radius:7px;
+  touch-action:pan-y;
+}
+.canvas-hint{margin:11px 2px 0;color:#8796aa;font-size:10px;line-height:1.55}
+.controls{
+  margin:0;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  text-align:left;
+}
+.control-group{
+  min-width:0;
+  padding:14px;
+  border:1px solid rgba(148,163,184,.17);
+  border-radius:14px;
+  background:rgba(255,255,255,.035);
+}
+.control-heading{display:flex;align-items:flex-start;gap:10px;margin:0 0 13px}
+.control-step{
+  flex:0 0 27px;
+  width:27px;height:27px;
+  display:grid;place-items:center;
+  border-radius:9px;
+  background:#263a55;
+  color:#b9d5f8;
+  font-size:10px;font-weight:800;
+}
+.control-heading h2{margin:0 0 3px;color:#edf3fb;font-size:13px;font-weight:750;line-height:1.3}
+.control-heading p{margin:0;color:#8493a8;font-size:10px;line-height:1.45}
+.field-label{display:block;margin:0 0 7px;color:#b9c6d8;font-size:10px;font-weight:700}
+.file-input{
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  padding:7px;
+  border:1px solid #3b4b61;
+  border-radius:10px;
+  background:#101b2a;
+  color:#d9e4f2;
+  font:11px/1.4 Inter,"Segoe UI",Arial,sans-serif;
+}
+.file-input::file-selector-button{
+  min-height:30px;
+  margin-right:9px;
+  padding:6px 10px;
+  border:0;
+  border-radius:7px;
+  background:#2c405b;
+  color:#f4f7fc;
+  font:700 10px Inter,"Segoe UI",Arial,sans-serif;
+}
+input[type="color"]{
+  display:block;
+  width:100%;
+  height:43px;
+  padding:4px;
+  border:1px solid #3a4b61;
+  border-radius:10px;
+  background:#101b2a;
+  cursor:pointer;
+}
+.preset-label{margin-top:13px}
+.preset-colors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.color-btn{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:42px;
+  margin:0;
+  padding:0;
+  border:2px solid rgba(255,255,255,.28);
+  border-radius:10px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.color-btn:focus-visible,.controls button:focus-visible,.file-input:focus-visible,input[type="color"]:focus-visible{outline:3px solid #80b9ff;outline-offset:2px}
+.gradient-pickers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.gradient-pickers label{min-width:0}
+.gradient-enable,.direction-button,.download{
+  min-height:44px;
+  border:1px solid transparent;
+  border-radius:10px;
+  font:750 11px/1.2 Inter,"Segoe UI",Arial,sans-serif;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.gradient-enable{width:100%;background:#2a405d;color:#eaf3ff;border-color:#405a7c}
+.gradient-enable:active,.direction-button:active,.download:active{transform:scale(.985)}
+.direction-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.direction-button{width:100%;background:#202e42;color:#c8d7ea;border-color:#354860}
+.export-group{margin-top:auto}
+.download{
+  width:100%;
+  margin:0;
+  padding:12px 16px;
+  background:linear-gradient(135deg,#32a7e8,#1879cc);
+  color:#fff;
+  box-shadow:0 7px 18px rgba(20,125,205,.22);
+}
+.html-tools-hub-link,.html-tools-hub-link:visited{z-index:1000}
+.mh-meta-footer{max-width:1440px;margin:20px auto 8px;padding:16px 10px;color:#9eacbf;border-top-color:rgba(148,163,184,.18)}
+.mh-meta-credit{color:#e9f0f8}
+.mk-source-version a,.mk-source-version a:visited{min-height:30px;padding:6px 12px}
+@media(max-width:980px){
+  .frame-app{grid-template-columns:minmax(0,1fr) 300px;gap:16px;width:min(100% - 28px,900px)}
+}
+@media(max-width:760px){
+  .frame-app{width:calc(100% - 24px);grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 0 16px}
+  .preview-panel{padding:14px;border-radius:16px}
+  .preview-heading{margin-bottom:12px}
+  .preview-heading h1{font-size:25px}
+  .preview-heading p{font-size:12px}
+  .canvas-stage{min-height:0;padding:7px;border-radius:12px}
+  .canvas-stage canvas{width:100%;height:auto}
+  .controls{padding:12px;border-radius:16px;gap:10px}
+  .control-group{padding:13px}
+  .html-tools-hub-link,.html-tools-hub-link:visited{
+    position:relative;
+    left:auto;
+    bottom:auto;
+    display:flex;
+    width:max-content;
+    max-width:calc(100% - 24px);
+    min-height:38px;
+    margin:10px 12px 0 auto;
+    padding:8px 12px;
+    font-size:11px;
+  }
+  .mh-meta-footer{margin:12px 12px 8px;padding:14px 8px}
+}
+@media(max-width:420px){
+  .frame-app{width:calc(100% - 18px);padding-top:9px}
+  .preview-panel{padding:11px}
+  .preview-heading h1{font-size:22px}
+  .canvas-hint{font-size:9px}
+  .preset-colors{gap:5px}
+  .color-btn{height:40px;border-radius:8px}
+  .controls{padding:9px}
+  .control-group{padding:11px}
+  .gradient-pickers{gap:7px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){
+  .frame-app{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:start}
+  .preview-panel{position:sticky;top:8px}
+  .canvas-stage canvas{max-height:62vh;width:auto;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
 </head>
 <body>
 <a class="html-tools-hub-link" href="../../index.html" title="Back to My HTML Tools" aria-label="Back to My HTML Tools"><span class="hub-arrow" aria-hidden="true">←</span><span>My HTML Tools</span></a>
 
 
-<div>
-    <h2>🎨 Frame Generator</h2>
-    <canvas id="canvas" width="1280" height="720"></canvas>
-</div>
+<main class="frame-app">
+    <section class="preview-panel" aria-label="Frame preview">
+        <div class="preview-heading">
+            <span class="frame-eyebrow">PHOTO WORKSPACE</span>
+            <h1>🎨 Frame Generator</h1>
+            <p>Upload a photo, choose a solid colour or gradient, and export your framed image.</p>
+        </div>
+        <div class="canvas-stage">
+            <canvas id="canvas" width="1280" height="720" aria-label="Framed image preview"></canvas>
+        </div>
+        <p class="canvas-hint">Preview scales to fit your screen. PNG export keeps the original 1280 × 720 canvas resolution.</p>
+    </section>
 
-<div class="controls">
+    <section class="controls" aria-label="Frame controls">
+        <div class="control-group">
+            <div class="control-heading"><span class="control-step">01</span><div><h2>Choose your photo</h2><p>Use your camera or photo library.</p></div></div>
+            <label class="field-label" for="frameImage">Photo image</label>
+            <input class="file-input" id="frameImage" type="file" accept="image/*" onchange="loadImage(event)">
+        </div>
 
-    <!-- 🖼️ Upload -->
-    <input type="file" accept="image/*" onchange="loadImage(event)">
+        <div class="control-group">
+            <div class="control-heading"><span class="control-step">02</span><div><h2>Frame colour</h2><p>Pick a custom colour or use a preset.</p></div></div>
+            <label class="field-label" for="colorPicker">Solid colour</label>
+            <input type="color" id="colorPicker" value="#00ffff" aria-label="Choose solid frame colour">
+            <div class="field-label preset-label">Quick colours</div>
+            <div class="preset-colors" aria-label="Preset frame colours">
+                <button class="color-btn" type="button" style="background:#00ffff" onclick="setColor('#00ffff')" aria-label="Cyan" title="Cyan"></button>
+                <button class="color-btn" type="button" style="background:#ff0000" onclick="setColor('#ff0000')" aria-label="Red" title="Red"></button>
+                <button class="color-btn" type="button" style="background:#00ff00" onclick="setColor('#00ff00')" aria-label="Green" title="Green"></button>
+                <button class="color-btn" type="button" style="background:#0000ff" onclick="setColor('#0000ff')" aria-label="Blue" title="Blue"></button>
+                <button class="color-btn" type="button" style="background:#ffff00" onclick="setColor('#ffff00')" aria-label="Yellow" title="Yellow"></button>
+                <button class="color-btn" type="button" style="background:#ff00ff" onclick="setColor('#ff00ff')" aria-label="Magenta" title="Magenta"></button>
+                <button class="color-btn" type="button" style="background:#ffffff" onclick="setColor('#ffffff')" aria-label="White" title="White"></button>
+            </div>
+        </div>
 
-    <br><br>
+        <div class="control-group">
+            <div class="control-heading"><span class="control-step">03</span><div><h2>Gradient mode</h2><p>Blend two colours across the frame.</p></div></div>
+            <div class="gradient-pickers">
+                <label><span class="field-label">First colour</span><input type="color" value="#00ffff" onchange="setGradientColor1(this.value)" aria-label="First gradient colour"></label>
+                <label><span class="field-label">Second colour</span><input type="color" value="#ff00ff" onchange="setGradientColor2(this.value)" aria-label="Second gradient colour"></label>
+            </div>
+            <button class="gradient-enable" type="button" onclick="enableGradient()">Enable Gradient</button>
+            <div class="direction-actions">
+                <button class="direction-button" type="button" onclick="setDirection('horizontal')">↔ Horizontal</button>
+                <button class="direction-button" type="button" onclick="setDirection('vertical')">↕ Vertical</button>
+            </div>
+        </div>
 
-    <!-- Color Picker -->
-    <input type="color" id="colorPicker" value="#00ffff">
-
-    <br><br>
-
-    <!-- Basic Colors -->
-    <div>
-        <button class="color-btn" style="background:#00ffff" onclick="setColor('#00ffff')"></button>
-        <button class="color-btn" style="background:#ff0000" onclick="setColor('#ff0000')"></button>
-        <button class="color-btn" style="background:#00ff00" onclick="setColor('#00ff00')"></button>
-        <button class="color-btn" style="background:#0000ff" onclick="setColor('#0000ff')"></button>
-        <button class="color-btn" style="background:#ffff00" onclick="setColor('#ffff00')"></button>
-        <button class="color-btn" style="background:#ff00ff" onclick="setColor('#ff00ff')"></button>
-        <button class="color-btn" style="background:#ffffff" onclick="setColor('#ffffff')"></button>
-    </div>
-
-    <br><br>
-
-    <h4>Gradient Mode</h4>
-
-    <input type="color" value="#00ffff" onchange="setGradientColor1(this.value)">
-    <input type="color" value="#ff00ff" onchange="setGradientColor2(this.value)">
-
-    <br><br>
-
-    <button onclick="enableGradient()">Enable Gradient</button>
-    <button onclick="setDirection('horizontal')">↔ Horizontal</button>
-    <button onclick="setDirection('vertical')">↕ Vertical</button>
-
-    <br><br>
-
-    <button class="download" onclick="downloadImage()">Download PNG</button>
-
-    
-</div>
+        <div class="control-group export-group">
+            <div class="control-heading"><span class="control-step">04</span><div><h2>Save your image</h2><p>Download the result as a PNG.</p></div></div>
+            <button class="download" type="button" onclick="downloadImage()">↓ Download PNG</button>
+        </div>
+    </section>
+</main>
 
 <script>
 const canvas = document.getElementById("canvas");
@@ -291,15 +513,15 @@ function downloadImage() {
 body.mh-meta-modal-open{overflow:hidden}
 </style>
 <footer class="mh-meta-footer"><div class="mh-meta-credit">Created by Mahendran</div><div class="mh-meta-links">
-<button type="button" class="mh-meta-action" id="mhOpenInfo" aria-haspopup="dialog" aria-controls="mhInfoModal">Info</button><span class="mh-meta-sep" aria-hidden="true">|</span><span>Version 1.0</span><span class="mh-meta-sep" aria-hidden="true">|</span><button type="button" class="mh-meta-action" id="mhOpenPatch" aria-haspopup="dialog" aria-controls="mhPatchModal">Patch Notes</button>
+<button type="button" class="mh-meta-action" id="mhOpenInfo" aria-haspopup="dialog" aria-controls="mhInfoModal">Info</button><span class="mh-meta-sep" aria-hidden="true">|</span><span>Version 1.1</span><span class="mh-meta-sep" aria-hidden="true">|</span><button type="button" class="mh-meta-action" id="mhOpenPatch" aria-haspopup="dialog" aria-controls="mhPatchModal">Patch Notes</button>
 </div></footer>
 <nav class="mk-source-version" aria-label="Choose version"><span class="mk-source-version-label">Version</span><a href="index.html" class="is-active" aria-current="page">Legacy</a><a href="https://magi619.github.io/PTTG/tools/frametool/index.html">Enhanced ↗</a></nav>
 
 <div class="mh-meta-backdrop" id="mhInfoModal" hidden><section class="mh-meta-dialog" role="dialog" aria-modal="true" aria-labelledby="mhInfoTitle" aria-describedby="mhInfoIntro" tabindex="-1">
-<div class="mh-meta-dialog-header"><h2 id="mhInfoTitle">Frame Tool — How to Use</h2><button type="button" class="mh-meta-close" data-mh-close aria-label="Close information">×</button></div><p class="mh-meta-intro" id="mhInfoIntro">Place a frame around an uploaded image and export the finished composition as a PNG.</p><article class="mh-meta-section"><h3>Create the frame</h3><ul><li>Choose an image file to load it onto the canvas.</li><li>Select a frame colour using the colour picker or the preset colour buttons.</li><li>Enable Gradient to use two colours, then select Horizontal or Vertical for the gradient direction.</li></ul></article><article class="mh-meta-section"><h3>Download</h3><ul><li>Review the frame on the canvas and adjust the colours or direction as needed.</li><li>Select Download PNG to save the finished image.</li></ul></article></section></div>
+<div class="mh-meta-dialog-header"><h2 id="mhInfoTitle">Frame Tool — How to Use</h2><button type="button" class="mh-meta-close" data-mh-close aria-label="Close information">×</button></div><p class="mh-meta-intro" id="mhInfoIntro">Use Frame Tool on your phone, tablet or desktop. The canvas preview adapts to your screen; PNG export keeps the original canvas resolution.</p><article class="mh-meta-section"><h3>Create the frame</h3><ul><li>Choose an image from your device, camera or photo library to load it onto the canvas.</li><li>Select a frame colour using the colour picker or the preset colour buttons.</li><li>Enable Gradient to use two colours, then select Horizontal or Vertical for the gradient direction.</li></ul></article><article class="mh-meta-section"><h3>Download</h3><ul><li>Review the frame on the canvas and adjust the colours or direction as needed.</li><li>Select Download PNG to save the finished image.</li></ul></article></section></div>
 <div class="mh-meta-backdrop" id="mhPatchModal" hidden><section class="mh-meta-dialog" role="dialog" aria-modal="true" aria-labelledby="mhPatchTitle" aria-describedby="mhPatchIntro" tabindex="-1">
 <div class="mh-meta-dialog-header"><h2 id="mhPatchTitle">Patch Notes &amp; History</h2><button type="button" class="mh-meta-close" data-mh-close aria-label="Close patch notes">×</button></div><p class="mh-meta-intro" id="mhPatchIntro">Version history and interface updates for Frame Tool.</p>
-<article class="mh-meta-section"><h3>Version 1.0 — Tool information panel</h3><div class="mh-meta-date">19 November 2026</div><ul>
+<article class="mh-meta-section"><h3>Version 1.1 — Mobile-friendly layout</h3><div class="mh-meta-date">6 December 2026</div><ul><li>Added a responsive phone and tablet layout with a vertically stacked preview and controls.</li><li>Scaled the on-screen canvas to fit the available width while retaining the 1280 × 720 export canvas.</li><li>Improved touch target sizes for colour presets, gradient controls and download.</li><li>Added mobile-friendly photo selection for camera and photo library pickers.</li></ul><h3>Version 1.0 — Tool information panel</h3><div class="mh-meta-date">19 November 2026</div><ul>
 <li>Added the Created by Mahendran credit and a consistent version display.</li><li>Added this Info guide with instructions for the tool's existing features.</li><li>Added a clickable Patch Notes history panel.</li><li>Kept the existing tool workflow and functionality intact.</li></ul></article></section></div>
 <script id="mh-meta-panel-script">
 (function(){
